@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_feed_title">News</string>
+    <string name="feature_feed_refresh_failed">Couldn\'t refresh. Showing saved articles.</string>
+    <string name="feature_feed_empty_title">No articles yet</string>
+    <string name="feature_feed_empty_message">Connect to the internet to load the latest news.</string>
+    <string name="feature_feed_retry">Try again</string>
+</resources>

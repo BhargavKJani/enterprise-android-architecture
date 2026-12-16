@@ -1,0 +1,4 @@
+# Default reviewer for everything. Add per-path owners as the team grows, for example:
+# /core/database/ @your-org/data-team
+# /.github/       @your-org/platform-team
+*       @BhargavKJani

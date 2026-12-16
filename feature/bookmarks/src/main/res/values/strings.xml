@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_bookmarks_title">Bookmarks</string>
+    <string name="feature_bookmarks_empty_title">No bookmarks yet</string>
+    <string name="feature_bookmarks_empty_message">Tap the bookmark icon on an article to keep it here, even when you are offline.</string>
+</resources>

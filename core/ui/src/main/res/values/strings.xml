@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="core_ui_offline_banner">You are offline. Showing saved articles.</string>
+    <string name="core_ui_add_bookmark">Add bookmark</string>
+    <string name="core_ui_remove_bookmark">Remove bookmark</string>
+    <string name="core_ui_published_by">%1$s · %2$s</string>
+</resources>

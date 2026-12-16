@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Newsroom</string>
+    <string name="nav_feed">News</string>
+    <string name="nav_bookmarks">Bookmarks</string>
+</resources>

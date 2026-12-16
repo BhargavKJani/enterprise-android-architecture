@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_article_back">Back</string>
+    <string name="feature_article_read_more">Read full article</string>
+    <string name="feature_article_by">By %1$s</string>
+    <string name="feature_article_published_by">%1$s · %2$s</string>
+    <string name="feature_article_not_found_title">Article not available</string>
+    <string name="feature_article_not_found_message">This article is no longer saved on your device.</string>
+</resources>
