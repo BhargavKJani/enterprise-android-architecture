@@ -33,6 +33,7 @@ jobs:
       - name: Summarize failures
         if: failure()
         run: |
+          bash .github/scripts/annotate_log.sh "Static analysis output" "$RUNNER_TEMP/static-analysis.log" 150
           {
             echo "### Static analysis failed"
             echo
@@ -98,6 +99,7 @@ jobs:
       - name: Summarize failures
         if: failure()
         run: |
+          bash .github/scripts/annotate_log.sh "Android lint output" "$RUNNER_TEMP/lint.log" 100
           {
             echo "### Android lint failed"
             echo
