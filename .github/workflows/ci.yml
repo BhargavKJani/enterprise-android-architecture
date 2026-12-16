@@ -27,7 +27,21 @@ jobs:
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
       - name: Check formatting and run detekt
-        run: ./gradlew spotlessCheck detekt --continue
+        run: |
+          set -o pipefail
+          ./gradlew spotlessCheck detekt --continue --console=plain 2>&1 | tee "$RUNNER_TEMP/static-analysis.log"
+      - name: Summarize failures
+        if: failure()
+        run: |
+          {
+            echo "### Static analysis failed"
+            echo
+            echo 'Auto-fix formatting locally with `./gradlew spotlessApply`.'
+            echo
+            echo '```'
+            tail -n 600 "$RUNNER_TEMP/static-analysis.log" | head -c 900000
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload detekt report
         if: always()
         uses: actions/upload-artifact@v4
@@ -78,7 +92,24 @@ jobs:
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
       - name: Run lint
-        run: ./gradlew lintDebug --continue
+        run: |
+          set -o pipefail
+          ./gradlew lintDebug --continue --console=plain 2>&1 | tee "$RUNNER_TEMP/lint.log"
+      - name: Summarize failures
+        if: failure()
+        run: |
+          {
+            echo "### Android lint failed"
+            echo
+            echo '```'
+            python3 .github/scripts/lint_summary.py .
+            echo '```'
+            echo
+            echo "#### Gradle output (tail)"
+            echo '```'
+            tail -n 150 "$RUNNER_TEMP/lint.log" | head -c 400000
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload lint reports
         if: always()
         uses: actions/upload-artifact@v4
