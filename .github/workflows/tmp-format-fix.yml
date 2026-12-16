@@ -1,0 +1,28 @@
+# Temporary helper: runs ktlint's own auto-formatter in CI and commits the result
+# to this branch, so the formatting matches CI exactly. Not part of main.
+name: tmp-format-fix
+on:
+  push:
+    branches: [tmp/format-fix]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Apply formatting
+        run: ./gradlew spotlessApply --console=plain
+      - name: Commit result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- . ':!.github'
+          git diff --cached --stat | tail -20
+          if git diff --cached --quiet; then echo "nothing to format"; else git commit -m "style: apply spotless formatting" && git push origin HEAD:tmp/format-fix; fi
