@@ -14,9 +14,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class WorkManagerSyncManager @Inject constructor(
-    @ApplicationContext private val context: Context,
-) : SyncManager {
+class WorkManagerSyncManager @Inject constructor(@ApplicationContext private val context: Context) : SyncManager {
 
     override fun schedulePeriodicSync() {
         val constraints = Constraints.Builder()

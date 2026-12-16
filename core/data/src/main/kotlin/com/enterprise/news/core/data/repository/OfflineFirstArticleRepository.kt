@@ -41,8 +41,7 @@ class OfflineFirstArticleRepository @Inject constructor(
     override fun observeBookmarks(): Flow<List<Article>> =
         articleDao.observeBookmarkedArticles().map { rows -> rows.map(ArticleWithBookmark::toModel) }
 
-    override fun observeArticle(id: Long): Flow<Article?> =
-        articleDao.observeArticle(id).map { row -> row?.toModel() }
+    override fun observeArticle(id: Long): Flow<Article?> = articleDao.observeArticle(id).map { row -> row?.toModel() }
 
     override suspend fun refresh(): Result<Unit> = withContext(ioDispatcher) {
         suspendRunCatching {

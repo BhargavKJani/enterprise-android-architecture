@@ -100,11 +100,7 @@ internal fun ArticleScreen(
 }
 
 @Composable
-private fun ArticleContent(
-    article: Article,
-    onReadMoreClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
+private fun ArticleContent(article: Article, onReadMoreClick: () -> Unit, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxWidth()

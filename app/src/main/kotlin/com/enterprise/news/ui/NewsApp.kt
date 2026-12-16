@@ -62,10 +62,7 @@ fun NewsApp(modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun NewsBottomBar(
-    currentRoute: String?,
-    onDestinationClick: (TopLevelDestination) -> Unit,
-) {
+private fun NewsBottomBar(currentRoute: String?, onDestinationClick: (TopLevelDestination) -> Unit) {
     NavigationBar {
         TopLevelDestination.entries.forEach { destination ->
             val selected = currentRoute == destination.route

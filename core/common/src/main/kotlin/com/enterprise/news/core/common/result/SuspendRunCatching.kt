@@ -7,11 +7,10 @@ import kotlin.coroutines.cancellation.CancellationException
  * concurrency keeps working instead of being swallowed into a failed [Result].
  */
 @Suppress("TooGenericExceptionCaught")
-suspend fun <T> suspendRunCatching(block: suspend () -> T): Result<T> =
-    try {
-        Result.success(block())
-    } catch (cancellation: CancellationException) {
-        throw cancellation
-    } catch (exception: Exception) {
-        Result.failure(exception)
-    }
+suspend fun <T> suspendRunCatching(block: suspend () -> T): Result<T> = try {
+    Result.success(block())
+} catch (cancellation: CancellationException) {
+    throw cancellation
+} catch (exception: Exception) {
+    Result.failure(exception)
+}

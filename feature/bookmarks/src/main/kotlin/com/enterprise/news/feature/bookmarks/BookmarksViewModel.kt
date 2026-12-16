@@ -15,10 +15,7 @@ import kotlinx.coroutines.launch
 
 private const val STOP_TIMEOUT_MILLIS = 5_000L
 
-data class BookmarksUiState(
-    val articles: List<Article> = emptyList(),
-    val isLoading: Boolean = true,
-)
+data class BookmarksUiState(val articles: List<Article> = emptyList(), val isLoading: Boolean = true)
 
 @HiltViewModel
 class BookmarksViewModel @Inject constructor(

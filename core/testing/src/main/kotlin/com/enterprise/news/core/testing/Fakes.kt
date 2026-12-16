@@ -26,11 +26,9 @@ class FakeArticleRepository(initialArticles: List<Article> = emptyList()) : Arti
 
     override fun observeArticles(): Flow<List<Article>> = articles
 
-    override fun observeBookmarks(): Flow<List<Article>> =
-        articles.map { list -> list.filter { it.isBookmarked } }
+    override fun observeBookmarks(): Flow<List<Article>> = articles.map { list -> list.filter { it.isBookmarked } }
 
-    override fun observeArticle(id: Long): Flow<Article?> =
-        articles.map { list -> list.firstOrNull { it.id == id } }
+    override fun observeArticle(id: Long): Flow<Article?> = articles.map { list -> list.firstOrNull { it.id == id } }
 
     override suspend fun refresh(): Result<Unit> {
         refreshCount++
