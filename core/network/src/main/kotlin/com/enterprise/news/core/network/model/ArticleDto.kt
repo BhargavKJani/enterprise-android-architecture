@@ -26,6 +26,4 @@ data class ArticleDto(
 )
 
 @Serializable
-data class AuthorDto(
-    val name: String,
-)
+data class AuthorDto(val name: String)

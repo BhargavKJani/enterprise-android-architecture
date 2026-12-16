@@ -22,18 +22,15 @@ fun testArticle(
     isBookmarked = isBookmarked,
 )
 
-fun testArticleDto(
-    id: Long = 1,
-    title: String = "Article $id",
-    publishedAt: String = "2024-12-01T10:00:00Z",
-) = ArticleDto(
-    id = id,
-    title = title,
-    authors = listOf(AuthorDto(name = "Jane Doe")),
-    url = "https://example.com/articles/$id",
-    imageUrl = null,
-    newsSite = "Example News",
-    summary = "Summary of article $id",
-    publishedAt = publishedAt,
-    updatedAt = publishedAt,
-)
+fun testArticleDto(id: Long = 1, title: String = "Article $id", publishedAt: String = "2024-12-01T10:00:00Z") =
+    ArticleDto(
+        id = id,
+        title = title,
+        authors = listOf(AuthorDto(name = "Jane Doe")),
+        url = "https://example.com/articles/$id",
+        imageUrl = null,
+        newsSite = "Example News",
+        summary = "Summary of article $id",
+        publishedAt = publishedAt,
+        updatedAt = publishedAt,
+    )

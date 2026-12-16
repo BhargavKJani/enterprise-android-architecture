@@ -36,12 +36,7 @@ private const val SUMMARY_MAX_LINES = 3
 
 /** A news article summary card with a bookmark toggle. Stateless: all behaviour is hoisted. */
 @Composable
-fun ArticleCard(
-    article: Article,
-    onClick: () -> Unit,
-    onBookmarkClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
+fun ArticleCard(article: Article, onClick: () -> Unit, onBookmarkClick: () -> Unit, modifier: Modifier = Modifier) {
     ElevatedCard(
         onClick = onClick,
         modifier = modifier
@@ -96,11 +91,7 @@ fun ArticleCard(
 }
 
 @Composable
-fun BookmarkButton(
-    isBookmarked: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
+fun BookmarkButton(isBookmarked: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     IconButton(onClick = onClick, modifier = modifier) {
         Icon(
             imageVector = if (isBookmarked) NewsIcons.Bookmark else NewsIcons.BookmarkBorder,

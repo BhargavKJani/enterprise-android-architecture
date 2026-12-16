@@ -9,9 +9,7 @@ import org.junit.rules.TestWatcher
 import org.junit.runner.Description
 
 /** Replaces `Dispatchers.Main` for the duration of a test so ViewModels using `viewModelScope` can run on the JVM. */
-class MainDispatcherRule(
-    private val dispatcher: TestDispatcher = UnconfinedTestDispatcher(),
-) : TestWatcher() {
+class MainDispatcherRule(private val dispatcher: TestDispatcher = UnconfinedTestDispatcher()) : TestWatcher() {
     override fun starting(description: Description) {
         Dispatchers.setMain(dispatcher)
     }

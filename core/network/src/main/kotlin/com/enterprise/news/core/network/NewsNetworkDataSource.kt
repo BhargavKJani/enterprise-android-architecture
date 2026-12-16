@@ -11,9 +11,7 @@ interface NewsNetworkDataSource {
 }
 
 @Singleton
-class RetrofitNewsNetwork @Inject constructor(
-    private val api: NewsApi,
-) : NewsNetworkDataSource {
+class RetrofitNewsNetwork @Inject constructor(private val api: NewsApi) : NewsNetworkDataSource {
     override suspend fun getArticles(limit: Int, offset: Int): List<ArticleDto> =
         api.getArticles(limit = limit, offset = offset).results
 }
