@@ -1,5 +1,8 @@
 # Enterprise Android Architecture
 
+[![CI](https://github.com/BhargavKJani/enterprise-android-architecture/actions/workflows/ci.yml/badge.svg)](https://github.com/BhargavKJani/enterprise-android-architecture/actions/workflows/ci.yml)
+[![Instrumented tests](https://github.com/BhargavKJani/enterprise-android-architecture/actions/workflows/instrumented.yml/badge.svg)](https://github.com/BhargavKJani/enterprise-android-architecture/actions/workflows/instrumented.yml)
+
 A reference Android app (a spaceflight news reader) built the way a larger team would build it:
 **modularized**, **Jetpack Compose**, **offline-first**, **tested at every layer**, and shipped through **GitHub Actions CI/CD**.
 
