@@ -17,8 +17,8 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
-      - name: Apply formatting
-        run: ./gradlew spotlessApply --console=plain
+      - name: Apply formatting and generate the Room schema
+        run: ./gradlew spotlessApply :core:database:kspDebugKotlin --console=plain
       - name: Commit result
         run: |
           git config user.name "github-actions[bot]"
