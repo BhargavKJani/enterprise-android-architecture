@@ -20,7 +20,7 @@ jobs:
       - name: Apply formatting and generate the Room schema
         run: |
           set -o pipefail
-          ./gradlew spotlessApply :core:database:kspDebugKotlin --console=plain 2>&1 | tee "$RUNNER_TEMP/gradle.log"
+          ./gradlew spotlessApply :core:database:kspDebugKotlin --rerun --no-build-cache --console=plain 2>&1 | tee "$RUNNER_TEMP/gradle.log"
       - name: Show failure
         if: failure()
         run: bash .github/scripts/annotate_log.sh "Helper output" "$RUNNER_TEMP/gradle.log" 120
